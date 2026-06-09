@@ -1,0 +1,12 @@
+/target
+
+# editor / OS noise
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+
+# scratch and recordings
+*.cast
+*.profraw

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440" font-family="ui-sans-serif, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <!-- opaque background so it reads on both light and dark GitHub themes -->
+  <rect x="0" y="0" width="760" height="440" rx="10" fill="#ffffff"/>
+
+  <text x="40" y="38" font-size="20" font-weight="700" fill="#111">RAM is a dial, not a wall</text>
+  <text x="40" y="60" font-size="13" fill="#555">Streaming FRI low-degree test, enforced 256&#8201;MB cgroup, swap off &#8212; measured, not modelled.</text>
+
+  <!-- plot frame: x 110..680, y 90..360 -->
+  <!-- y gridlines (log scale: 16,64,256,1024 MB) -->
+  <g stroke="#e7e7e7" stroke-width="1">
+    <line x1="110" y1="103" x2="680" y2="103"/>
+    <line x1="110" y1="189" x2="680" y2="189"/>
+    <line x1="110" y1="275" x2="680" y2="275"/>
+    <line x1="110" y1="360" x2="680" y2="360"/>
+  </g>
+  <g font-size="12" fill="#888" text-anchor="end">
+    <text x="100" y="107">1&#8201;GB</text>
+    <text x="100" y="193">256&#8201;MB</text>
+    <text x="100" y="279">64&#8201;MB</text>
+    <text x="100" y="364">16&#8201;MB</text>
+  </g>
+
+  <!-- axes -->
+  <line x1="110" y1="90" x2="110" y2="360" stroke="#bbb" stroke-width="1.5"/>
+  <line x1="110" y1="360" x2="680" y2="360" stroke="#bbb" stroke-width="1.5"/>
+
+  <!-- cgroup ceiling at 256 MB (y=189) -->
+  <line x1="110" y1="189" x2="680" y2="189" stroke="#d62728" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="676" y="183" font-size="12" fill="#d62728" text-anchor="end" font-weight="600">256&#8201;MB cgroup ceiling &#8212; in-core dies above this</text>
+
+  <!-- in-core working set = polynomial size (held whole + Merkle trees): 512MB,1GB,2GB -->
+  <!-- points: 512MB y=146, 1GB y=103, 2GB y=60 ; x 195,395,595 -->
+  <polyline points="195,146 395,103 595,60" fill="none" stroke="#d62728" stroke-width="2.5"/>
+  <g fill="#d62728" font-size="15" font-weight="700" text-anchor="middle">
+    <text x="195" y="151">&#10005;</text>
+    <text x="395" y="108">&#10005;</text>
+    <text x="595" y="65">&#10005;</text>
+  </g>
+  <text x="595" y="46" font-size="12" fill="#d62728" text-anchor="middle" font-weight="600">in-core: OOM-killed</text>
+
+  <!-- out-of-core resident set: flat ~34 MB (y=313) across all sizes -->
+  <polyline points="195,313 395,313 595,313" fill="none" stroke="#2ca02c" stroke-width="2.5"/>
+  <g fill="#2ca02c">
+    <circle cx="195" cy="313" r="5"/>
+    <circle cx="395" cy="313" r="5"/>
+    <circle cx="595" cy="313" r="5"/>
+  </g>
+  <g fill="#2ca02c" font-size="12" font-weight="600" text-anchor="middle">
+    <text x="195" y="333">34&#8201;MB</text>
+    <text x="395" y="333">34&#8201;MB</text>
+    <text x="595" y="333">34&#8201;MB</text>
+  </g>
+  <text x="595" y="303" font-size="12" fill="#2ca02c" text-anchor="middle" font-weight="600">out-of-core: verified, flat RSS</text>
+
+  <!-- x labels -->
+  <g font-size="12" fill="#555" text-anchor="middle">
+    <text x="195" y="380">2&#178;&#8310; &#8212; 512&#8201;MB</text>
+    <text x="395" y="380">2&#178;&#8311; &#8212; 1&#8201;GB</text>
+    <text x="595" y="380">2&#178;&#8312; &#8212; 2&#8201;GB</text>
+  </g>
+  <text x="395" y="404" font-size="13" fill="#333" text-anchor="middle" font-weight="600">polynomial size (data, 8&#215; range)</text>
+
+  <!-- caption -->
+  <text x="40" y="430" font-size="12" fill="#777">The resident set stays flat at ~34&#8201;MB whether the polynomial is 512&#8201;MB or 2&#8201;GB &#8212; footprint is set by the tile, not by N.</text>
+</svg>

@@ -1,0 +1,19 @@
+[package]
+name = "zk-stream"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Out-of-core STARK proving: prove a trace far larger than RAM in a fixed memory budget by streaming the transforms, commitment, and FRI to fast storage."
+repository = "https://github.com/nzengi/zk-stream"
+readme = "README.md"
+keywords = ["zk", "stark", "fri", "ntt", "proving"]
+categories = ["cryptography", "mathematics"]
+publish = false
+
+[dependencies]
+plonky2 = "1.1"
+rayon = "1"
+libc = "0.2"
+
+[profile.release]
+opt-level = 3
